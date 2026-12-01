@@ -107,7 +107,7 @@ whop apps deploy                  # build, typecheck, upload, promote to product
 
 `init` registers the app on the selected business; pass `--account_id biz_xxx` to use another one. `deploy --preview` uploads without promoting. `whop apps builds promote <build_id>` ships a build later, and promoting an older build rolls back. `pull` merges the deployed source with your local files via git, so conflicts show up as normal git conflict markers.
 
-The rest is plain REST: `whop apps list|create|get|update|delete`, `whop apps builds list|get|promote`, `whop apps secrets list|set|unset`. The `whop()` Vite build plugin ships as `@whop/cli/vite`.
+The rest is plain REST: `whop apps list|create|get|update|delete`, `whop apps builds list|get|promote`, `whop apps secrets list|set|unset`. The `whop()` Vite build plugin ships as `@whop/cli/vite`. With it in the Vite config, a site that lists its pages and funnels in `src/pages.ts` imports `page` from `@whop/cli/pages` and gives each route `staticData: page("pg_…")`.
 
 Use `whop apps categories` to list the App Store categories, or `--app_type b2b_app` / `b2c_app` for one store's. Set `category_id` to a business category when updating a business app; the category's `route` filters app lists through `--marketplace_category_route`.
 
@@ -194,12 +194,15 @@ Generate a creative, then create the campaign, ad group, and ad in one command. 
 ```bash
 whop media generate --type image --prompt "A running club at sunrise" --wait
 whop ads create \
-  --title "Launch ad" --headlines "Find your stride" --call_to_action sign_up \
+  --title "Launch ad" --headlines '[{"text":"Find your stride"}]' --call_to_action sign_up \
   --url "https://whop.com/your-store" \
   --creatives '[{"id":"file_x"}]' \
   --ad_group '{"title":"US broad","ad_campaign":{"title":"Growth","objective":"sales","status":"draft","budget_amount":25,"budget_optimization":"ad_campaign"}}'
+whop ads billing                                       # pick a saved card or Whop balance to bill
 whop ad-campaigns update <adcamp_id> --status active   # launch when ready
 ```
+
+`whop ads billing` asks you to pick a primary and a backup payment method. Scripts and agents pass `--primary` and `--backup` instead, each set to `balance`, a saved card's `payt_` ID, or a balance's `ldgr_` ID.
 
 The `whop` skill (`whop skills add`) carries the launch playbook in `references/ads.md`.
 
