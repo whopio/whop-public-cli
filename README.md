@@ -96,7 +96,7 @@ Hosted web apps (on `*.whop.site` or a custom domain) follow a git-shaped lifecy
 
 ```bash
 whop apps init                    # start a NEW app: registers, scaffolds, git-inits
-whop apps pull --app app_xxx      # or pull an EXISTING app's deployed source
+whop apps pull --app app_xxx      # or pull an EXISTING app's deployed source (app id or acme.whop.site)
 whop apps init --app app_xxx      # or start code for an existing app that was never deployed
 whop apps init --template storefront   # or start a complete shop with a cart and checkout
 
@@ -243,7 +243,7 @@ The CLI is self-describing. Agents can discover and drive every command:
 whop --llms          # machine-readable manifest of all commands
 whop mcp add         # automatically register with supported coding agents
 whop mcp doctor      # diagnose an MCP registration
-whop skills add      # install the Whop agent skill
+whop skills add      # re-sync the Whop agent skill (the CLI installs it on first run)
 ```
 
 For OAuth, run `whop login --method oauth --format jsonl` in the background with stdout redirected to a file (pipes like `| head` can buffer past the URL). The first line carries an `authorizationUrl`; open it in the user's browser, unedited. Once the process exits, you're logged in.
