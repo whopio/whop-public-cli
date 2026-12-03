@@ -11,7 +11,7 @@ whop media generate --type image --prompt "launch art"    # make an ad creative
 whop ads create …                                         # run it as an ad
 whop send @alice 25                                       # send money to anyone by @username or email
 whop payouts create …                                     # send earnings to your bank
-whop stats time-series list                               # how it's all going
+whop stats time-series get gross_revenue --from 2026-01-01 --to 2026-01-31  # how it's all going
 ```
 
 With the CLI you can:
@@ -68,7 +68,7 @@ That's it! Run `whop auth account` anytime to switch businesses.
 whop --help                  # all commands
 whop products list           # what you're selling
 whop variants create --help  # options for any command
-whop stats time-series list  # your numbers
+whop stats time-series get gross_revenue --from 2026-01-01 --to 2026-01-31  # your numbers
 whop accounts get jordan                # retrieve a business by route
 whop partners retrieve me                # your partner profile and payout rates
 ```
@@ -138,7 +138,7 @@ App logs cover the hosted server runtime. Use your browser's developer console f
 whop products create --title "Pro membership"
 whop variants create --help                         # one-time, recurring, trials, stock
 whop checkout-configurations create --help          # shareable, prefilled checkout link
-whop stats time-series list                         # financial, audience, and traffic reporting
+whop stats time-series get --help                   # financial, audience, and traffic reporting
 ```
 
 Set product gallery images or videos with uploaded file IDs:
