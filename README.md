@@ -250,6 +250,36 @@ For OAuth, run `whop login --method oauth --format jsonl` in the background with
 
 For unattended automation, set `WHOP_API_KEY` (create one under **Developer → API keys**). For API commands, it takes precedence over any saved CLI profile for that invocation.
 
+### Errors and exit codes
+
+Errors go to `stderr`, so `stdout` only ever carries data. With `--format json`, the error is one JSON object:
+
+```json
+{
+  "code": "HTTP_400",
+  "message": "Invalid value for parameter 'visibility': must be one of visible, hidden.",
+  "retryable": false,
+  "category": "validation",
+  "exitCode": 2,
+  "fieldErrors": [{ "path": "visibility", "code": "parameter_invalid", "missing": false, "message": "..." }],
+  "details": { "type": "invalid_request_error", "code": "parameter_invalid", "param": "visibility" }
+}
+```
+
+`details` is the API's own error object, minus the message. `--full-output` keeps its whole `{ ok, error, meta }` envelope on `stdout`. Each category exits with its own code:
+
+| Exit code | `category` | When |
+| --- | --- | --- |
+| `0` | | Success |
+| `1` | `unknown` | Any other failure, including API errors outside the categories below (such as 402 or 409) |
+| `2` | `validation` | A missing or invalid flag or argument, or the API rejected the input (400, 422) |
+| `3` | `auth` | Not logged in, a bad key, or a missing permission (401, 403) |
+| `4` | `not_found` | The ID doesn't exist or this login can't see it (404) |
+| `5` | `rate_limit` | Too many requests (429). Wait, then retry |
+| `6` | `server` | Whop had a server error (5xx). Retry |
+| `7` | `network` | The CLI couldn't reach the API |
+| `130` | | Cancelled at a prompt |
+
 ## Authentication
 
 ```bash
