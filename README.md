@@ -174,7 +174,7 @@ Trade writes are retired. `whop trades create` and `whop trades cancel` return `
 ```bash
 whop members list --access_level customer         # one row per buyer
 whop memberships cancel mem_xxx --reason "moved"  # also pause, resume, extend
-whop shipments create --payment_id pay_xxx --tracking_number 1Z999
+whop shipments create --tracking_number 1Z999 --line_items '[{"line_item_id":"li_xxx"}]'
 whop disputes list                                # chargebacks, with evidence and outcomes
 whop resolution-center-cases reply reso_xxx --help # answer a case before it escalates
 ```
