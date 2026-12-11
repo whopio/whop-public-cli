@@ -3,8 +3,8 @@
 set -eu
 
 name='whop'
-version='1.5.0'
-tag='v1.5.0'
+version='1.6.0'
+tag='v1.6.0'
 repository='whopio/whop-public-cli'
 base_url="https://github.com/$repository/releases/download/$tag"
 

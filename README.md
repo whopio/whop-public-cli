@@ -289,6 +289,15 @@ whop login --method api-key --api-key whop_xxx      # explicit API-key login
 WHOP_API_KEY=whop_xxx whop login --method api-key   # API key from the environment
 ```
 
+An OAuth login asks for a default list of scopes. Change the list with `--add-scope` and `--remove-scope`. Both flags repeat.
+
+```bash
+whop login --method oauth --add-scope referral:basic:read    # one scope more than the default
+whop login --method oauth --remove-scope payout:withdraw_funds # one scope less than the default
+```
+
+`whop auth login` takes the same flags. The login fails with `invalid_scope` if Whop does not offer an added scope to OAuth apps. The profile keeps the scopes of its login until you log in again.
+
 List your businesses with `whop auth account --list` and switch with `whop auth account <biz_id>`. If you manage more than one business, `whop login` asks which one to use; agents and scripts set it afterwards with `whop auth account <biz_id>`.
 
 Saved credentials live in `~/.config/whop/credentials.json`, encrypted with a key bound to this machine. Credentials an earlier version stored in the OS keychain are no longer read, so run `whop login` once after upgrading. Neither `whop login` nor `whop logout` deletes those keychain entries, so remove them yourself for each profile (`whop auth list` names them; if it is empty, `security dump-keychain | grep whop-cli`, `secret-tool search --all service whop-cli` or `cmdkey /list | findstr whop-cli` finds them): `security delete-generic-password -s whop-cli -a <profile>` on macOS, `secret-tool clear service whop-cli username <profile>` on Linux, or `cmdkey /delete:<profile>.whop-cli` on Windows. Revoke the API key in the dashboard if you no longer use it. Login, logout, and the `auth` commands are not exposed to MCP clients.
